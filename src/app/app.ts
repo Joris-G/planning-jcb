@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AffaireImporterComponent } from '../features/import-data/components/import-data';
+import { AffaireImporterComponent } from './features/import-data/components/import-data';
 
 @Component({
   selector: 'app-root',

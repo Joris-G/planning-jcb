@@ -2,12 +2,14 @@ import { Component, computed, signal } from '@angular/core';
 import { CsvUploadButton } from './csv-upload-button';
 import { Affaire, AffaireSchema } from '../../../models/affaire.model';
 import { DatePipe } from '@angular/common';
+import { AffaireTable } from '../../affaires/components/affaire-table';
 
 @Component({
   selector: 'app-affaire-importer',
   template: `
   <app-csv-upload-button [schema]="affaireSchema" (dataLoaded)="onAffaireDataLoaded($event)"></app-csv-upload-button>
   <div class="m-4">
+    <app-affaire-table [affaireDatas]="topTenAffaires()"></app-affaire-table>
     <h1>Top 10 délai client en retard</h1>
     @for(affaire of topTenAffaires(); track affaire.codeOf){
         <div>
@@ -17,7 +19,7 @@ import { DatePipe } from '@angular/common';
   </div>
   `,
   imports:[
-    CsvUploadButton, DatePipe
+    CsvUploadButton, DatePipe,AffaireTable
   ]
 })
 export class AffaireImporterComponent {

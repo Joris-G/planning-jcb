@@ -2,7 +2,7 @@ import { Component, inject, input, output, viewChild } from "@angular/core";
 import { map, take } from "rxjs";
 import { ZodType } from 'zod';
 import { LocalFileService } from "../services/local-file.service";
-import { CsvBuilder } from "../../../utils/csv-builder";
+import { CsvBuilder } from "../../../../utils/csv-builder";
 
 /**
  * Composant bouton permettant de charger et parser un fichier CSV local.
